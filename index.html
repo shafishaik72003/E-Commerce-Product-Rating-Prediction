@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Rating Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="background-gradient"></div>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Product Rating Predictor</h1>
+            <p class="subtitle">Discover predicted ratings for products using advanced machine learning</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="productSearch" 
+                        class="search-input" 
+                        placeholder="Search for a product..."
+                        autocomplete="off"
+                    >
+                    <div class="search-loader" id="searchLoader">
+                        <div class="loader-ring"></div>
+                    </div>
+                </div>
+                
+                <!-- Autocomplete Suggestions -->
+                <div class="suggestions-container" id="suggestionsContainer">
+                    <!-- Suggestions will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="products-section">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Rating Result Modal -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="rating-modal" id="ratingModal">
+                <button class="modal-close" id="modalClose">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                
+                <div class="modal-content">
+                    <div class="product-info">
+                        <h3 class="product-name" id="modalProductName">Product Name</h3>
+                        <div class="rating-display">
+                            <div class="rating-value" id="modalRatingValue">0.0</div>
+                            <div class="rating-stars" id="modalRatingStars">
+                                <!-- Stars will be populated by JavaScript -->
+                            </div>
+                            <div class="rating-label">Predicted Rating</div>
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-details">
+                        <div class="prediction-badge">
+                            <svg class="ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                            <span>AI Prediction</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading-indicator" id="loadingIndicator">
+            <div class="loading-spinner"></div>
+            <p>Predicting rating...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
